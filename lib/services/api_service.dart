@@ -6,13 +6,12 @@ import '../models/review.dart';
 
 class ApiService {
   static const String baseUrl = 'http://www.omdbapi.com/';
-  static const String apiKey = 'bd7e22ea'; // Sostituisci con la tua API key OMDB
+  static const String apiKey = 'bd7e22ea';
   static const String reviewsKey = 'movie_reviews';
 
   Future<List<Movie>> getPopularMovies({int page = 1}) async {
     try {
-      // OMDB non ha un endpoint per film popolari, quindi cerchiamo per alcuni titoli comuni
-      // In alternativa, puoi modificare questo metodo per accettare un termine di ricerca
+
       final searchTerms = ['action', 'comedy', 'drama', 'thriller'];
       final List<Movie> allMovies = [];
 
@@ -32,7 +31,6 @@ class ApiService {
         }
       }
 
-      // Rimuovi duplicati basandosi sull'ID
       final uniqueMovies = <String, Movie>{};
       for (var movie in allMovies) {
         uniqueMovies[movie.id.toString()] = movie;
@@ -68,7 +66,7 @@ class ApiService {
 
   Future<Movie> getMovieDetails(int movieId) async {
     try {
-      // Per ora usiamo la ricerca per titolo, dovrai implementare un mapping ID -> IMDb ID
+
       final response = await http.get(
         Uri.parse('${baseUrl}?apikey=$apiKey&i=tt$movieId&plot=full'),
       );
